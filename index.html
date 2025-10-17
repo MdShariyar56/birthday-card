@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Birthday Gift Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #ff9a9e;
+      --bg2: #fad0c4;
+      --bgCard1: #ffe6f0;
+      --bgCard2: #ffdde6;
+      --accent: #ff6b6b;
+      --muted: #555;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100vh;
+      display:flex;align-items:center;justify-content:center;
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      padding:40px;
+      overflow-x:hidden;
+      position:relative;
+    }
+
+    .confetti{
+      position:absolute;
+      width:8px;
+      height:8px;
+      background: #fff;
+      opacity:0.8;
+      top:-10px;
+      animation: fall 5s linear infinite;
+      border-radius:50%;
+    }
+
+    @keyframes fall{
+      0% {transform: translateY(0) rotate(0deg);}
+      100% {transform: translateY(1000px) rotate(360deg);}
+    }
+
+    .card-wrap{width:100%;max-width:760px;display:grid;grid-template-columns:1fr;gap:28px;align-items:center;position:relative;z-index:1}
+
+    .card{
+      background: linear-gradient(135deg,var(--bgCard1),#fff0f5);
+      border-radius:24px;
+      padding:30px;
+      box-shadow:0 20px 50px rgba(0,0,0,0.2);
+      position:relative;
+      overflow:hidden;
+      transition: transform 0.3s ease, opacity 0.5s ease;
+    }
+    .card:hover{transform: translateY(-10px);}
+
+    .card.decor{
+      background: linear-gradient(135deg,var(--bgCard2),#ffdce6);
+      display:none;
+      color:#333;
+      padding:30px 40px;
+      border-radius:24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+
+    .card.decor div{
+      background: linear-gradient(120deg, #ffdde1, #ffe6f0);
+      padding:20px;
+      border-radius:18px;
+    }
+
+    .left{display:flex;flex-direction:column;gap:20px}
+    .logo{font-weight:800;letter-spacing:1px;color:var(--accent);font-size:26px}
+    .hero{display:flex;gap:20px;align-items:center}
+   .balloon {
+  width:140px;
+  height:140px;
+  flex:0 0 140px;
+  background:linear-gradient(180deg,#ffb6c1,#ff6b91);
+  border-radius:50%;
+  box-shadow:inset -8px -8px 20px rgba(255,255,255,0.4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  color:white;
+  font-size:40px;
+  overflow:hidden; /* img এর জন্য */
+}
+
+
+    h1{margin:0;font-size:30px;color:#d61a6a}
+    p.lead{margin:0;color:#555;font-size:17px;padding:8px 12px; border-radius:10px; background: linear-gradient(120deg,#ffdce6,#ffb6c1)}
+    .to-line{margin-top:10px;font-weight:600;color:#333;font-size:17px; background: linear-gradient(120deg,#ffcce0,#ffa1c1); padding:8px 12px; border-radius:10px}
+    .to-line span{color:var(--accent)}
+
+    .message{padding:22px;border-radius:18px;background:linear-gradient(120deg,#ffe6f0,#ffdce6);border:1px dashed #ffb6c1;margin-top:14px;display:block;}
+    .message p{margin:0;color:#222;line-height:1.6;font-size:16px}
+
+    .note{font-size:15px;color:var(--muted);text-align:center;margin-top:12px}
+
+    .show-btn{
+      display:block;
+      margin:20px auto;
+      padding:12px 28px;
+      font-size:16px;
+      background: var(--accent);
+      color:#fff;
+      border:none;
+      border-radius:14px;
+      cursor:pointer;
+      transition: background 0.3s ease;
+    }
+    .show-btn:hover{background:#ff3b3b}
+
+    @media (max-width:720px){
+      .balloon{width:120px;height:120px;font-size:32px}
+      p.lead, .to-line{font-size:15px; padding:6px 10px}
+    }
+  </style>
+</head>
+<body>
+
+  <script>
+    for(let i=0;i<100;i++){
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      confetti.style.left = Math.random()*100 + '%';
+      confetti.style.backgroundColor = `hsl(${Math.random()*360}, 80%, 70%)`;
+      confetti.style.animationDuration = (3 + Math.random()*4) + 's';
+      confetti.style.width = confetti.style.height = (6 + Math.random()*6) + 'px';
+      document.body.appendChild(confetti);
+    }
+
+    function showCard2(){
+      document.getElementById('card2').style.display='block';
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+  </script>
+
+  <div class="card-wrap">
+    <div class="card left" role="region" aria-label="Gift card">
+      <div class="logo">🎁 শুভ জন্মদিন, গুণ্ডি! 💌</div>
+      <div class="hero">
+       <div class="balloon">
+  <img src="https://i.ibb.co/LXFkP43K/Gemini-Generated-Image-6orxur6orxur6orx-removebg-preview.png" 
+       alt="Birthday Image" 
+       style="width:100%; height:100%; border-radius:50%; object-fit:cover;">
+</div>
+
+        <div>
+          <p class="to-line">এই কার্ডটি তোমার জন্য,</p>
+          <div class="to-line font-weight:600;">প্রেরক : <span id="fromName">মোঃ শারিয়ার কবির</span></div>
+        </div>
+      </div>
+
+      <div class="message" id="messagePanel">
+        <p id="messageText">প্রিয় <strong>Jahan</strong>,<br>
+        তুমি সেই আলো, যে হাসির রঙে চারপাশ ভরিয়ে তোলে। এই দিনটি তোমার জীবনে আনুক অফুরন্ত সুখ, ভালোবাসা আর শান্তি। তোমার মুখের হাসিটা যেন এমনই থেকে যায় চিরকাল। 🎀💖<br>
+       </p>
+      </div>
+
+      <p class="note">এই কার্ডটি শারিয়ার-এর পক্ষ থেকে। 💌</p>
+
+      <button class="show-btn" onclick="showCard2()">পরবর্তী কার্ড দেখুন</button>
+    </div>
+
+    <div class="card decor" id="card2" aria-hidden="true">
+      <div style="text-align:center;margin-top:12px;font-weight:600;line-height:1.6; background: linear-gradient(120deg,#ffe6f0,#ffdde1); padding:20px; border-radius:18px;">
+        🌸 শুভ জন্মদিন, জাহান! 🌸<br>
+        আজকের দিনটা পুরো তোমার জন্য স্পেশাল, কারণ এটা সেই দিন যখন তুমি এ পৃথিবীতে এলে চারপাশটা আরও রঙিন হয়ে উঠল। 🎉✨<br>
+        আমি চাই এই জন্মদিনে তোমার মুখে সবসময় হাসি থাকুক 😄,<br>
+        তোমার চারপাশ আনন্দে ভরা থাকুক 🎈,<br>
+        আর তোমার সব স্বপ্ন একদিন ঠিক সেইভাবে সত্যি হোক যেভাবে তুমি চাও।<br>
+        তুমি যেমন সুন্দর মন নিয়ে আছো, ঠিক তেমনই সবসময় উজ্জ্বল, প্রাণবন্ত আর বন্ধুত্বে ভরা থেকো। 💖<br>
+        আজকের দিনটা হোক মজা, হেসে খেলে কাটুক প্রতিটা মুহূর্ত,<br>
+        আর মনে রাখবে – তুমি আমার জীবনে এক প্রিয় মানুষ গুন্ডি! 🎂🎁<br>
+        ✨ শুভ জন্মদিন! 🥳💫
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
